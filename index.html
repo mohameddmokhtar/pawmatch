@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- =========================================================
+     PawMatch — Home Page (index.html)
+     Owner: Mohamed Mokhtar — ID 16008281
+     The hub page: it links to all four feature pages.
+     ========================================================= -->
+<html lang="en">
+<head>
+  <!-- Lets the browser show Arabic/English characters and emojis correctly -->
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens (needed for responsive design) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Text shown on the browser tab -->
+  <title>PawMatch - Home</title>
+  <!-- Loads the Poppins font from Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+  <!-- Connects our ONE shared stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR (same on every page) ===== -->
+  <nav class="navbar">
+    <div class="container">
+      <!-- Logo: clicking it always returns to Home -->
+      <a href="index.html" class="logo">🐾 PawMatch</a>
+      <!-- Links to every page, so there are no dead ends -->
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="breeds.html">Breed Explorer</a></li>
+        <li><a href="adopt.html">Adopt</a></li>
+        <li><a href="vet.html">Vet Booking</a></li>
+        <li><a href="cost.html">Cost Calculator</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO: big welcome message ===== -->
+  <header class="hero">
+    <div class="container">
+      <h1>Find your perfect companion</h1>
+      <p>PawMatch helps families in Egypt explore breeds, apply to adopt, book vet visits and plan the real cost of owning a pet — all in one place.</p>
+      <!-- Main call-to-action button: takes the user to the first feature -->
+      <a href="breeds.html" class="btn">Start exploring breeds</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- ===== THE PROBLEM WE SOLVE ===== -->
+      <section class="problem">
+        <h2>Why PawMatch?</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>😟 The problem today</h3>
+            <p>Adoption happens through scattered social-media posts with no breed details, no proper application and no idea of the monthly cost — so many adopted pets are returned.</p>
+          </div>
+          <div class="card">
+            <h3>✅ Our solution</h3>
+            <p>One website that guides adopters from choosing a breed, to applying, to booking the first vet visit, to budgeting for the pet's care.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FEATURE CARDS: one per team member ===== -->
+      <section>
+        <h2>Our features</h2>
+        <div class="grid">
+
+          <!-- Feature 1: whole card is a link to breeds.html -->
+          <a href="breeds.html" class="card feature-card">
+            <div class="feature-icon">🐕</div>
+            <h3>Breed Explorer</h3>
+            <p>Search any dog breed and see live photos.</p>
+            <p class="owner">By Mohamed Mokhtar — 16008281</p>
+          </a>
+
+          <!-- Feature 2 -->
+          <a href="adopt.html" class="card feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Adoption Application</h3>
+            <p>Apply to adopt a pet with a quick, checked form.</p>
+            <p class="owner">By Youssef Essam — 16001942</p>
+          </a>
+
+          <!-- Feature 3 -->
+          <a href="vet.html" class="card feature-card">
+            <div class="feature-icon">🩺</div>
+            <h3>Vet Visit Booker</h3>
+            <p>Book, view and cancel vet appointments.</p>
+            <p class="owner">By Youssef Mohamed — 13005454</p>
+          </a>
+
+          <!-- Feature 4 -->
+          <a href="cost.html" class="card feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Care Cost Calculator</h3>
+            <p>Estimate the monthly and yearly cost of a pet.</p>
+            <p class="owner">By Youssef Yasser</p>
+          </a>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== FOOTER (same on every page) ===== -->
+  <footer>
+    <div class="container">
+      <p>© 2026 PawMatch — BINF 301 Team Project, GIU</p>
+      <p>Mohamed Mokhtar · Youssef Essam · Youssef Mohamed · Youssef Yasser</p>
+    </div>
+  </footer>
+
+</body>
+</html>

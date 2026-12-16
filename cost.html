@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- =========================================================
+     PawMatch — Care Cost Calculator (cost.html)
+     Owner: Youssef Yasser
+     Estimates the monthly and yearly cost of owning a pet.
+     ========================================================= -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PawMatch - Cost Calculator</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">🐾 PawMatch</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="breeds.html">Breed Explorer</a></li>
+        <li><a href="adopt.html">Adopt</a></li>
+        <li><a href="vet.html">Vet Booking</a></li>
+        <li><a href="cost.html" class="active">Cost Calculator</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <header class="page-header">
+    <div class="container">
+      <a href="index.html" class="back-link">← Back to Home</a>
+      <h1>💰 Care Cost Calculator</h1>
+      <p>Know the real cost before you adopt. Choose your options to get a monthly and yearly estimate in Egyptian pounds.</p>
+      <p class="owner">Feature by Youssef Yasser</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="grid">
+
+        <!-- ===== OPTIONS ===== -->
+        <section class="card">
+          <h2>Your pet</h2>
+
+          <!-- Pet size: radio buttons. Same name = only one can be chosen -->
+          <div class="form-group">
+            <label>Pet size</label>
+            <div class="radio-row">
+              <label><input type="radio" name="size" value="small"> Small</label>
+              <label><input type="radio" name="size" value="medium"> Medium</label>
+              <label><input type="radio" name="size" value="large"> Large</label>
+            </div>
+            <p class="error-text" id="size-error"></p>
+          </div>
+
+          <!-- Food quality -->
+          <div class="form-group">
+            <label for="food-select">Food quality</label>
+            <select id="food-select">
+              <option value="economy">Economy</option>
+              <option value="standard" selected>Standard</option>
+              <option value="premium">Premium</option>
+            </select>
+          </div>
+
+          <!-- Vet visits per year -->
+          <div class="form-group">
+            <label for="visits-input">Vet visits per year (0–12)</label>
+            <input type="number" id="visits-input" value="2" min="0" max="12">
+            <p class="error-text" id="visits-error"></p>
+          </div>
+
+          <!-- Optional extras -->
+          <div class="form-group">
+            <label>Extras</label>
+            <label class="check-label"><input type="checkbox" id="grooming-check"> Monthly grooming (400 EGP)</label>
+            <label class="check-label"><input type="checkbox" id="toys-check"> Toys &amp; treats (200 EGP)</label>
+          </div>
+
+          <div class="button-row">
+            <button class="btn" id="calc-btn">Calculate cost</button>
+            <button class="btn btn-secondary" id="clear-btn">Reset</button>
+          </div>
+
+          <p class="message hidden" id="calc-message"></p>
+        </section>
+
+        <!-- ===== RESULT (hidden until calculated) ===== -->
+        <section class="card hidden" id="result-box">
+          <h2>Your estimate</h2>
+          <table class="cost-table">
+            <tr><td>Food</td><td id="food-cost">0 EGP</td></tr>
+            <tr><td>Vet visits (monthly share)</td><td id="vet-cost">0 EGP</td></tr>
+            <tr><td>Extras</td><td id="extras-cost">0 EGP</td></tr>
+            <tr class="total-row"><td>Total per month</td><td id="month-total">0 EGP</td></tr>
+            <tr class="total-row"><td>Total per year</td><td id="year-total">0 EGP</td></tr>
+          </table>
+          <br>
+          <a href="adopt.html" class="btn">Ready? Apply to adopt</a>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 PawMatch — BINF 301 Team Project, GIU</p>
+      <p>Care Cost Calculator by Youssef Yasser</p>
+    </div>
+  </footer>
+
+  <script src="cost.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<!-- =========================================================
+     PawMatch — Adoption Application (adopt.html)
+     Owner: Youssef Essam — ID 16001942
+     A form that checks every answer before it is accepted.
+     ========================================================= -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PawMatch - Adopt</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">🐾 PawMatch</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="breeds.html">Breed Explorer</a></li>
+        <li><a href="adopt.html" class="active">Adopt</a></li>
+        <li><a href="vet.html">Vet Booking</a></li>
+        <li><a href="cost.html">Cost Calculator</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <header class="page-header">
+    <div class="container">
+      <a href="index.html" class="back-link">← Back to Home</a>
+      <h1>📝 Adoption Application</h1>
+      <p>Fill in your details. We check every field before sending your application to the shelter.</p>
+      <p class="owner">Feature by Youssef Essam — ID 16001942</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="grid">
+
+        <!-- ===== THE FORM ===== -->
+        <!-- novalidate turns off the browser's own pop-ups, so OUR JavaScript checks the form -->
+        <form class="card" id="adopt-form" novalidate>
+          <h2>Your details</h2>
+
+          <!-- Full name -->
+          <div class="form-group">
+            <label for="name-input">Full name</label>
+            <input type="text" id="name-input" placeholder="e.g. Sara Ahmed">
+            <p class="error-text" id="name-error"></p>
+          </div>
+
+          <!-- Phone number -->
+          <div class="form-group">
+            <label for="phone-input">Mobile number (11 digits)</label>
+            <input type="tel" id="phone-input" placeholder="01012345678">
+            <p class="error-text" id="phone-error"></p>
+          </div>
+
+          <!-- Age -->
+          <div class="form-group">
+            <label for="age-input">Your age</label>
+            <input type="number" id="age-input" placeholder="18 or older">
+            <p class="error-text" id="age-error"></p>
+          </div>
+
+          <!-- Pet type dropdown -->
+          <div class="form-group">
+            <label for="pet-select">Pet you want to adopt</label>
+            <select id="pet-select">
+              <option value="">-- Choose --</option>
+              <option value="Dog">Dog</option>
+              <option value="Cat">Cat</option>
+            </select>
+            <p class="error-text" id="pet-error"></p>
+          </div>
+
+          <!-- Home type dropdown -->
+          <div class="form-group">
+            <label for="home-select">Type of home</label>
+            <select id="home-select">
+              <option value="">-- Choose --</option>
+              <option value="Apartment">Apartment</option>
+              <option value="House with garden">House with garden</option>
+              <option value="Villa">Villa</option>
+            </select>
+            <p class="error-text" id="home-error"></p>
+          </div>
+
+          <!-- Agreement checkbox -->
+          <div class="form-group">
+            <label class="check-label">
+              <input type="checkbox" id="agree-check">
+              I promise to care for the pet and allow a home visit.
+            </label>
+            <p class="error-text" id="agree-error"></p>
+          </div>
+
+          <div class="button-row">
+            <button type="submit" class="btn">Submit application</button>
+            <!-- type="reset" empties the whole form -->
+            <button type="reset" class="btn btn-secondary" id="reset-btn">Clear form</button>
+          </div>
+        </form>
+
+        <!-- ===== CONFIRMATION (hidden until the form is valid) ===== -->
+        <section class="card hidden" id="confirmation">
+          <h2>✅ Application received!</h2>
+          <p>Reference number: <b id="ref-number"></b></p>
+          <p id="summary-text"></p>
+          <p class="owner">The shelter will call you within 3 working days.</p>
+          <br>
+          <a href="vet.html" class="btn">Next: book a vet visit</a>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 PawMatch — BINF 301 Team Project, GIU</p>
+      <p>Adoption Application by Youssef Essam — 16001942</p>
+    </div>
+  </footer>
+
+  <script src="adopt.js"></script>
+</body>
+</html>

@@ -1,0 +1,480 @@
+/* =========================================================
+   PawMatch — shared stylesheet (style.css)
+   ONE file used by every page of the website.
+   Sections are labelled with the team member who owns them.
+   ========================================================= */
+
+
+/* ---------------------------------------------------------
+   SECTION 1: Design tokens, base and layout
+   Owner: Mohamed Mokhtar — ID 16008281 (shared base for all pages)
+   --------------------------------------------------------- */
+
+/* :root holds our colour palette as variables, so every page uses the same colours */
+:root {
+  --primary: #2E7D6B;        /* teal green: navbar, main buttons */
+  --primary-dark: #1F5C4F;   /* darker teal: button hover */
+  --accent: #F4A259;         /* warm orange: highlights and badges */
+  --text: #1F2A30;           /* dark slate: normal text */
+  --muted: #5F6B73;          /* grey: helper text */
+  --bg: #F7F5F0;             /* cream: page background */
+  --white: #FFFFFF;          /* cards and forms */
+  --error: #C0392B;          /* red: error messages */
+  --success: #1D6B40;        /* green: success messages */
+  --radius: 12px;            /* rounded corners used everywhere */
+}
+
+/* Remove the browser's default spacing and make width include padding */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Base text style for the whole site */
+body {
+  font-family: "Poppins", Arial, sans-serif;  /* Poppins first, Arial if it fails to load */
+  background: var(--bg);                       /* cream background */
+  color: var(--text);                          /* dark text */
+  line-height: 1.6;                            /* comfortable reading space between lines */
+}
+
+/* Centres the content of every page and limits its width on big screens */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Space above and below each main section */
+main {
+  padding: 40px 0;
+}
+
+/* Typography scale */
+h1 { font-size: 36px; line-height: 1.2; }
+h2 { font-size: 28px; margin-bottom: 12px; }
+h3 { font-size: 20px; margin-bottom: 8px; }
+p  { font-size: 16px; }
+
+
+/* ---------------------------------------------------------
+   SECTION 2: Navbar, footer, buttons, cards (shared components)
+   Owner: Mohamed Mokhtar — ID 16008281
+   --------------------------------------------------------- */
+
+/* The top navigation bar on every page */
+.navbar {
+  background: var(--primary);
+  padding: 16px 0;
+}
+
+/* Puts the logo on the left and the links on the right */
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;    /* lets links drop to a new line on small screens */
+  gap: 12px;
+}
+
+/* The PawMatch logo text */
+.logo {
+  color: var(--white);
+  font-size: 24px;
+  font-weight: 700;
+  text-decoration: none;  /* removes the link underline */
+}
+
+/* The list of navigation links, side by side */
+.nav-links {
+  list-style: none;   /* removes bullet points */
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Each navigation link */
+.nav-links a {
+  color: var(--white);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: background 0.2s;  /* smooth colour change on hover */
+}
+
+/* HOVER EFFECT: link background lightens when the mouse is over it */
+.nav-links a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* The link of the page you are on now */
+.nav-links a.active {
+  background: var(--accent);
+  color: var(--text);
+}
+
+/* Main button style used on all pages */
+.btn {
+  display: inline-block;
+  background: var(--primary);
+  color: var(--white);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;          /* hand cursor so users know it is clickable */
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+/* HOVER EFFECT: button gets darker and moves up slightly */
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+/* A lighter second button (for Reset / Cancel) */
+.btn-secondary {
+  background: var(--white);
+  color: var(--primary);
+  border: 2px solid var(--primary);
+}
+
+.btn-secondary:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
+/* White box with shadow, used for forms, results and feature cards */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* HOVER EFFECT: card lifts up */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Grid that places cards side by side and wraps them automatically */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+/* Header strip at the top of each feature page */
+.page-header {
+  background: var(--white);
+  padding: 32px 0;
+  border-bottom: 4px solid var(--accent);
+}
+
+/* The "Feature by Name — ID" credit line */
+.owner {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+/* Breadcrumb / back link */
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* Footer at the bottom of every page */
+footer {
+  background: var(--text);
+  color: var(--white);
+  text-align: center;
+  padding: 24px 0;
+  font-size: 14px;
+}
+
+
+/* ---------------------------------------------------------
+   SECTION 3: Forms and messages (used by all feature pages)
+   Owner: Youssef Essam — ID 16001942
+   --------------------------------------------------------- */
+
+/* Each label + input pair */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;       /* puts the label on its own line above the input */
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* All text boxes, number boxes, dropdowns and text areas */
+input[type="text"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #D5D9DC;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  background: var(--white);   /* white boxes on every browser */
+}
+
+/* Highlights the box the user is typing in */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+/* Red border added by JavaScript when a field is wrong */
+.input-error {
+  border-color: var(--error) !important;
+}
+
+/* Small red text under a wrong field */
+.error-text {
+  color: var(--error);
+  font-size: 14px;
+  min-height: 20px;   /* keeps space so the page doesn't jump */
+}
+
+/* Big message box (error or success) */
+.message {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+.message.error   { background: #FDECEA; color: var(--error); }
+.message.success { background: #E8F5EE; color: var(--success); }
+
+/* "hidden" is toggled by JavaScript to show or hide an element */
+.hidden {
+  display: none;
+}
+
+/* Row of buttons */
+.button-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+
+/* ---------------------------------------------------------
+   SECTION 4: Home page (index.html)
+   Owner: Mohamed Mokhtar — ID 16008281
+   --------------------------------------------------------- */
+
+/* Big welcome area at the top of the home page */
+.hero {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: var(--white);
+  padding: 64px 0;
+  text-align: center;
+}
+
+.hero p {
+  font-size: 18px;
+  margin: 16px auto 24px;
+  max-width: 640px;
+}
+
+/* Orange button on the green hero */
+.hero .btn {
+  background: var(--accent);
+  color: var(--text);
+}
+
+.hero .btn:hover {
+  background: var(--white);
+}
+
+/* Emoji icon at the top of each feature card */
+.feature-icon {
+  font-size: 40px;
+}
+
+/* Make whole feature cards look like links */
+.feature-card {
+  text-decoration: none;
+  color: var(--text);
+  display: block;
+}
+
+/* Problem section: two boxes side by side */
+.problem {
+  margin-bottom: 40px;
+}
+
+
+/* ---------------------------------------------------------
+   SECTION 5: Breed Explorer page (breeds.html)
+   Owner: Mohamed Mokhtar — ID 16008281
+   --------------------------------------------------------- */
+
+/* Each dog photo card */
+.dog-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;   /* crops the photo neatly instead of stretching it */
+  border-radius: 8px;
+}
+
+/* Breed name badge under the photo */
+.badge {
+  display: inline-block;
+  background: var(--accent);
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 14px;
+  margin-top: 8px;
+  text-transform: capitalize;  /* "husky" shows as "Husky" */
+}
+
+/* "Loading..." text while waiting for the API */
+.loading {
+  color: var(--muted);
+  font-style: italic;
+}
+
+
+/* ---------------------------------------------------------
+   SECTION 6: Vet Visit Booker page (vet.html)
+   Owner: Youssef Mohamed — ID 13005454
+   --------------------------------------------------------- */
+
+/* The list of booked appointments */
+.appointment-list {
+  list-style: none;
+}
+
+/* One appointment row */
+.appointment-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg);
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border-left: 4px solid var(--primary);
+}
+
+/* Small red cancel button inside each row */
+.cancel-btn {
+  background: var(--error);
+  color: var(--white);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  opacity: 0.8;
+}
+
+
+/* ---------------------------------------------------------
+   SECTION 7: Care Cost Calculator page (cost.html)
+   Owner: Youssef Yasser
+   --------------------------------------------------------- */
+
+/* Radio buttons for pet size, side by side */
+.radio-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.radio-row label,
+.check-label {
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* The cost breakdown table */
+.cost-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+}
+
+.cost-table td {
+  padding: 8px 4px;
+  border-bottom: 1px solid #E3E6E8;
+}
+
+/* Puts the money amounts on the right */
+.cost-table td:last-child {
+  text-align: right;
+}
+
+/* Bold total row */
+.cost-table .total-row td {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--primary);
+}
+
+
+/* ---------------------------------------------------------
+   SECTION 8: Responsive design (mobile screens)
+   Owner: Mohamed Mokhtar — ID 16008281
+   --------------------------------------------------------- */
+
+/* These rules apply only when the screen is 768px wide or less (phones, small tablets) */
+@media (max-width: 768px) {
+  h1 { font-size: 28px; }
+  h2 { font-size: 22px; }
+
+  /* Stack logo and links on top of each other */
+  .navbar .container {
+    flex-direction: column;
+  }
+
+  /* Centre the links */
+  .nav-links {
+    justify-content: center;
+  }
+
+  .hero {
+    padding: 40px 0;
+  }
+
+  /* Full-width buttons are easier to tap on a phone */
+  .button-row .btn {
+    width: 100%;
+  }
+
+  /* Appointment rows stack text above the cancel button */
+  .appointment-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- =========================================================
+     PawMatch — Breed Explorer (breeds.html)
+     Owner: Mohamed Mokhtar — ID 16008281
+     Uses the live Dog CEO API to show photos of any breed.
+     ========================================================= -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PawMatch - Breed Explorer</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR (same as every page; this page's link is "active") ===== -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">🐾 PawMatch</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="breeds.html" class="active">Breed Explorer</a></li>
+        <li><a href="adopt.html">Adopt</a></li>
+        <li><a href="vet.html">Vet Booking</a></li>
+        <li><a href="cost.html">Cost Calculator</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER with owner credit ===== -->
+  <header class="page-header">
+    <div class="container">
+      <!-- Breadcrumb: a back link to Home -->
+      <a href="index.html" class="back-link">← Back to Home</a>
+      <h1>🐕 Breed Explorer</h1>
+      <p>Type a dog breed and see real photos, live from the Dog CEO API.</p>
+      <p class="owner">Feature by Mohamed Mokhtar — ID 16008281</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- ===== SEARCH FORM ===== -->
+      <section class="card">
+        <!-- Breed text box. list="breed-list" connects it to the suggestions below -->
+        <div class="form-group">
+          <label for="breed-input">Breed name</label>
+          <input type="text" id="breed-input" list="breed-list" placeholder="e.g. husky, beagle, poodle">
+          <!-- Empty list of suggestions; JavaScript fills it from the API -->
+          <datalist id="breed-list"></datalist>
+          <p class="error-text" id="breed-error"></p>
+        </div>
+
+        <!-- How many photos to show (1 to 6) -->
+        <div class="form-group">
+          <label for="count-input">Number of photos (1–6)</label>
+          <input type="number" id="count-input" value="3" min="1" max="6">
+          <p class="error-text" id="count-error"></p>
+        </div>
+
+        <div class="button-row">
+          <!-- Searches for the typed breed -->
+          <button class="btn" id="search-btn">Show photos</button>
+          <!-- Picks a random breed for the user -->
+          <button class="btn btn-secondary" id="random-btn">Surprise me</button>
+        </div>
+
+        <!-- Status message: loading, error or how many photos were found -->
+        <p class="message hidden" id="status-message"></p>
+      </section>
+
+      <!-- ===== RESULTS: JavaScript adds one card per photo here ===== -->
+      <section>
+        <h2 id="results-title">Photos</h2>
+        <div class="grid" id="results"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 PawMatch — BINF 301 Team Project, GIU</p>
+      <p>Breed Explorer by Mohamed Mokhtar — 16008281</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript goes at the END of body, so all elements above exist before it runs -->
+  <script src="breeds.js"></script>
+</body>
+</html>

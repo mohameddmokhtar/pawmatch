@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<!-- =========================================================
+     PawMatch — Vet Visit Booker (vet.html)
+     Owner: Youssef Mohamed — ID 13005454
+     Book a vet appointment, see all bookings, cancel any of them.
+     ========================================================= -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PawMatch - Vet Booking</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">🐾 PawMatch</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="breeds.html">Breed Explorer</a></li>
+        <li><a href="adopt.html">Adopt</a></li>
+        <li><a href="vet.html" class="active">Vet Booking</a></li>
+        <li><a href="cost.html">Cost Calculator</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <header class="page-header">
+    <div class="container">
+      <a href="index.html" class="back-link">← Back to Home</a>
+      <h1>🩺 Vet Visit Booker</h1>
+      <p>Book your pet's check-up at the PawMatch partner clinic. Open daily, 9:00 to 17:00.</p>
+      <p class="owner">Feature by Youssef Mohamed — ID 13005454</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="grid">
+
+        <!-- ===== BOOKING FORM ===== -->
+        <section class="card">
+          <h2>New appointment</h2>
+
+          <!-- Pet's name -->
+          <div class="form-group">
+            <label for="pet-name">Pet's name</label>
+            <input type="text" id="pet-name" placeholder="e.g. Max">
+            <p class="error-text" id="pet-name-error"></p>
+          </div>
+
+          <!-- Pet type -->
+          <div class="form-group">
+            <label for="pet-type">Pet type</label>
+            <select id="pet-type">
+              <option value="">-- Choose --</option>
+              <option value="Dog">Dog</option>
+              <option value="Cat">Cat</option>
+            </select>
+            <p class="error-text" id="pet-type-error"></p>
+          </div>
+
+          <!-- Date: JavaScript sets the allowed range (today to 30 days ahead) -->
+          <div class="form-group">
+            <label for="visit-date">Date</label>
+            <input type="date" id="visit-date">
+            <p class="error-text" id="date-error"></p>
+          </div>
+
+          <!-- Time slot -->
+          <div class="form-group">
+            <label for="visit-time">Time slot</label>
+            <select id="visit-time">
+              <option value="">-- Choose --</option>
+              <option value="09:00">09:00</option>
+              <option value="10:00">10:00</option>
+              <option value="11:00">11:00</option>
+              <option value="12:00">12:00</option>
+              <option value="14:00">14:00</option>
+              <option value="15:00">15:00</option>
+              <option value="16:00">16:00</option>
+            </select>
+            <p class="error-text" id="time-error"></p>
+          </div>
+
+          <button class="btn" id="book-btn">Book appointment</button>
+
+          <!-- Success or error message -->
+          <p class="message hidden" id="book-message"></p>
+        </section>
+
+        <!-- ===== LIST OF APPOINTMENTS ===== -->
+        <section class="card">
+          <h2>My appointments (<span id="appt-count">0</span>)</h2>
+          <!-- Shown only when there are no appointments -->
+          <p id="empty-text" class="owner">No appointments yet. Book one using the form.</p>
+          <!-- JavaScript adds one <li> per appointment here -->
+          <ul class="appointment-list" id="appt-list"></ul>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 PawMatch — BINF 301 Team Project, GIU</p>
+      <p>Vet Visit Booker by Youssef Mohamed — 13005454</p>
+    </div>
+  </footer>
+
+  <script src="vet.js"></script>
+</body>
+</html>
